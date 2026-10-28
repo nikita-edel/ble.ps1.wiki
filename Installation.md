@@ -67,6 +67,8 @@ Running PowerShell windows keep the old version until you close them, because Wi
 loaded DLL. The installer leaves a locked old version in place and removes it on a later install.
 
 ## Uninstall
+`Uninstall-Module ble` if you downloaded it from PSGallery
 
+Otherwise:<br>
 Remove `Import-Module ble` from your profile, close all PowerShell windows and delete
 `Documents\PowerShell\Modules\ble`.
