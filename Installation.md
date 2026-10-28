@@ -4,6 +4,10 @@
 - To build from source: the .NET 8 SDK or later. Not needed for the release zip.
 - Optional: [fzf](https://github.com/junegunn/fzf) for the fzf keys (`winget install junegunn.fzf`).
 
+## Install from PSGallery
+[PSGallery page](https://www.powershellgallery.com/packages/ble)
+`Install-Module ble`
+
 ## Install from a release
 
 Download `ble-<version>.zip` from the
