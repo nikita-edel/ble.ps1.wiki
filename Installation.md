@@ -6,6 +6,7 @@
 
 ## Install from PSGallery
 [PSGallery page](https://www.powershellgallery.com/packages/ble)
+
 `Install-Module ble`
 
 ## Install from a release
