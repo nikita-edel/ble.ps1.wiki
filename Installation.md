@@ -4,11 +4,6 @@
 - To build from source: the .NET 8 SDK or later. Not needed for the release zip.
 - Optional: [fzf](https://github.com/junegunn/fzf) for the fzf keys (`winget install junegunn.fzf`).
 
-## Install from PSGallery
-[PSGallery page](https://www.powershellgallery.com/packages/ble)
-
-`Install-Module ble`
-
 ## Install from a release
 
 Download `ble-<version>.zip` from the
@@ -67,8 +62,6 @@ Running PowerShell windows keep the old version until you close them, because Wi
 loaded DLL. The installer leaves a locked old version in place and removes it on a later install.
 
 ## Uninstall
-`Uninstall-Module ble` if you downloaded it from PSGallery
 
-Otherwise:<br>
 Remove `Import-Module ble` from your profile, close all PowerShell windows and delete
 `Documents\PowerShell\Modules\ble`.
