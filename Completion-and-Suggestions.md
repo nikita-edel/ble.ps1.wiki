@@ -47,6 +47,34 @@ because a command that worked in one folder often makes no sense in another:
 
 Both work in the list view too.
 
+**Spaces between words don't count.** `git  st` finds `git status`, and `git st` finds
+`git   status`, as PowerShell runs them the same. Spaces in front are ignored too. Inside quotes
+the text has to match, because there the space is part of the string. What you typed stays as
+you typed it, and suggestions come with one space between words, even if the entry in your
+history has more.
+
+**Comments are not suggested.** An entry that is only a comment (`# todo`, `<# ... #>`) stays in
+your history but never shows up as a suggestion. A comment behind a command doesn't count:
+`git status # todo` is suggested like any other command.
+
+**Multi-line entries** are not suggested or listed by default. They stay in your history either
+way, and `bleopt complete_auto_history_multiline` changes what suggestions do with them:
+
+- `none`: nothing.
+- `line`: each line counts on its own, without its indentation. After running
+
+  ```powershell
+  foreach ($f in $files) {
+      git add $f
+  }
+  ```
+
+  typing `git a` suggests `git add $f`. In multi-line input the suggestion is for the line you are
+  on. Lines with no letter or digit (a lone `}`) are skipped.
+- `whole`: the whole entry is suggested like any other.
+
+This only changes suggestions: `up` and history search still go through whole entries.
+
 **The same command is listed once.** `cd ~/dev`, `cd ~\dev\`, `cd C:\Users\you\dev` and
 `CD ~/Dev` all go to the same place, so the list view shows only the best of them. This doesn't
 apply to inline suggestions, which only ever show one entry. `bleopt complete_auto_history_merge`
@@ -92,6 +120,10 @@ PS> git s
 - `up` and `down` move through the list and the line shows the selected entry. Keys bound to
   history search (for example `M-j`/`M-k`) move through it too.
 - `S-RET` takes the selected or first entry, and the list continues for the new text.
+- The first entry also shows up after the cursor (`git s` + gray `tatus -s` above), so you see what
+  `S-RET` takes, and the keys for inline suggestions (`right`, `M-f`, `C-j`, ...) work on it. An
+  entry that doesn't start with what you typed isn't shown there.
+  `bleopt complete_auto_view_inline=0` turns this off.
 - `C-g` goes back to what you typed.
 - In multi-line input, the list is for the line you are on.
 
