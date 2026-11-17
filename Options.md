@@ -1,5 +1,6 @@
 Set options with `bleopt name=value`. An empty value (`bleopt name=`) turns a switch off.
-`bleopt` alone lists all options with their current values.
+`bleopt` alone lists all options with their current values. `bleopt -Reset name` goes back to the
+default, `bleopt -Reset 'complete_auto_*'` for several, and `bleopt -Reset` for all of them.
 
 ## General
 
@@ -45,6 +46,9 @@ Set options with `bleopt name=value`. An empty value (`bleopt name=`) turns a sw
 | `complete_auto_view_multiline` | `1` | In multi-line input, list entries for the current line |
 | `complete_auto_view_ambiguous` | `1` | With the list, still show ` [correction] ` for a wrong word |
 | `complete_auto_view_inline` | `1` | With the list, also show the entry `S-RET` would take after the cursor |
+| `complete_auto_view_tips` | `1` | With the list, show the row with the position and the keys |
+| `complete_auto_view_min_width` / `complete_auto_view_min_height` | `0` / `0` | Windows smaller than this get inline suggestions instead of the list (`0` = always the list) |
+| `complete_auto_hide_command_paths` | | Leave `/usr/bin/ls` out of the suggestions when you type `ls` |
 
 ## Completion menu
 
@@ -86,6 +90,7 @@ Set options with `bleopt name=value`. An empty value (`bleopt name=`) turns a sw
 | `prompt_xterm_title` | | Terminal title |
 | `prompt_ps1_transient` / `prompt_ps1_final` | | Transient prompt: `always`, `same-dir` or `trim` / its text |
 | `prompt_ruler` | | Separator line drawn before each prompt |
+| `canvas_winch_action` | `redraw-here` | When the window is resized: `redraw-here` / `redraw-prev` write the prompt and the line again where the prompt starts, `clear` clears the screen first, `redraw-safe` only redraws the line |
 | `prompt_capslock_indicator` / `capslock_refresh` | `CAPS` (red) / `100` | What [`\q{capslock}`](Prompt#caps-lock) shows, how often caps lock is checked (ms, `''` = off) |
 | `exec_error_mark` | `[ble: error]` | After a failed PowerShell command |
 | `exec_errexit_mark` | `[ble: exit %d]` | After a native program exits with an error |

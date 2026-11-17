@@ -81,7 +81,7 @@ apply to inline suggestions, which only ever show one entry. `bleopt complete_au
 says what counts as the same:
 `path` (paths that point to the same place from the current folder: in `~`, `dev\ble.ps1` is
 `~/dev/ble.ps1`; also `/` and `\`, `~` and your home folder, `.\`, `..\`, `\` at the end, quotes)
-and `case` (upper and lower case). A word without `/`, `\`, `~` or a leading `.` only counts as
+and `case` (upper and lower case, except in paths on Linux). A word without `/`, `\`, `~` or a leading `.` only counts as
 a path when it exists in the current folder, so `cd dev` is `cd ~/dev` in `~`, but `git status`
 stays a word. The default is `path:case`; `''` lists every entry.
 
@@ -126,6 +126,14 @@ PS> git s
   `bleopt complete_auto_view_inline=0` turns this off.
 - `C-g` goes back to what you typed.
 - In multi-line input, the list is for the line you are on.
+- The row under the list with the position and the keys goes away with
+  `bleopt complete_auto_view_tips=0`, and the list gets that row.
+- In a small window the list doesn't help much. With `bleopt complete_auto_view_min_width=50` and
+  `bleopt complete_auto_view_min_height=10`, smaller windows get inline suggestions instead, and the
+  list comes back when the window is big enough again. By default the list is always used.
+- When a function or alias has the same name as a program, PowerShell also offers the program's full
+  path: `/usr/bin/ls` when you type `ls`. `bleopt complete_auto_hide_command_paths=1` leaves those out
+  of the suggestions. `TAB` still lists them, and so does typing a path yourself.
 
 Related options: `complete_auto_view_maxlines`, `complete_auto_view_source`,
 `complete_auto_view_completion`, `complete_auto_view_selected` and the faces `list_view_selected`
@@ -154,6 +162,16 @@ With [fzf](https://github.com/junegunn/fzf) installed:
 ble-import integration/fzf-key-bindings   # C-t insert files, M-c cd into a directory, C-r history
 ble-import integration/fzf-completion     # word** then TAB opens fzf
 ```
+
+`fzf-command-widget` lists every command you can run (aliases, functions, cmdlets, also from
+modules that aren't loaded yet, and programs in PATH). The word at the cursor is the starting
+query, and the command you pick replaces it. It has no key by default:
+
+```powershell
+ble-bind -f 'M-q' fzf-command-widget
+```
+
+Extra fzf options for it go in `$env:FZF_COMMAND_OPTS`.
 
 ## Speed
 
